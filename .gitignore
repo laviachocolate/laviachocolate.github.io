@@ -1,0 +1,7 @@
+# Editör / sistem dosyaları
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lavia Chocolate &amp; Patisserie</title>
+  <meta name="description" content="Lavia Chocolate &amp; Patisserie – Solhan, Bingöl. Waffle, tatlı ve kahve menümüzü inceleyin, online sipariş verin.">
+  <!-- Mobil tarayıcı çubuğu rengi ve koyu tema -->
+  <meta name="theme-color" content="#0a0908">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <!-- WhatsApp / Instagram / Facebook'ta link paylaşılınca görünen önizleme -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lavia Chocolate &amp; Patisserie">
+  <meta property="og:description" content="Waffle, tatlı ve kahve – menümüzü inceleyin, online sipariş verin.">
+  <meta property="og:url" content="https://ahmet687.github.io/lavia/">
+  <meta property="og:image" content="https://ahmet687.github.io/lavia/img/logo.jpg">
+  <meta property="og:locale" content="tr_TR">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.jpg">
+  <link rel="apple-touch-icon" href="img/logo.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ÜST MENÜ -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="logo">
+        <img src="img/logo.jpg" alt="" width="40" height="40">
+        <span>Lavia</span>
+      </a>
+      <nav class="nav">
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#menu">Menü</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <button class="cart-btn" id="sepetAc" aria-label="Sepeti aç">
+        <span>🛒 Sepet</span>
+        <span class="badge" id="sepetAdet">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- KARŞILAMA -->
+  <section class="hero">
+    <div class="particles" id="altinToz" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Chocolate &amp; Patisserie</p>
+        <h1 class="sr-only">Lavia Chocolate &amp; Patisserie</h1>
+        <img class="hero-gorsel" src="img/kafe-ic.png" alt="Lavia kafenin içi: pencere kenarında masa, pasta vitrini ve sarkan lambalar" width="310" height="220">
+        <p class="hero-text" id="slogan"></p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Menüyü Gör &amp; Sipariş Ver</a>
+          <a href="#iletisim" class="btn btn-ghost">Bize Ulaşın</a>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <img src="img/logo.jpg" alt="Lavia Chocolate &amp; Patisserie logosu" width="920" height="920">
+      </div>
+    </div>
+  </section>
+
+  <!-- ÇİKOLATA AYRAÇ -->
+  <div class="cikolata" data-tohum="7" aria-hidden="true"></div>
+
+  <!-- HAKKIMIZDA -->
+  <section id="hakkimizda" class="section">
+    <div class="container about">
+      <div>
+        <h2>Hakkımızda</h2>
+        <p>Çikolatanın zarafetini, taze pastanın kokusunu ve iyi bir kahvenin sıcaklığını bir araya getiriyoruz. Waffle'larımızdan magnolia ve tiramisuya kadar her ürünümüzü günlük ve taze malzemelerle, özenle hazırlıyoruz.</p>
+      </div>
+      <ul class="features">
+        <li><span>🍫</span><div><strong>Gerçek Çikolata</strong><small>Kaliteli çikolatayla hazırlanan tatlar.</small></div></li>
+        <li><span>🧇</span><div><strong>Taze Waffle &amp; Tatlılar</strong><small>Her gün taze, sipariş anında hazırlanır.</small></div></li>
+        <li><span>📱</span><div><strong>Kolay Sipariş</strong><small>Sepetini oluştur, notunu yaz, gönder.</small></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="cikolata" data-tohum="21" data-ince style="--alt: var(--bg-alt)" aria-hidden="true"></div>
+
+  <!-- MENÜ -->
+  <section id="menu" class="section section-alt has-particles">
+    <div class="particles" data-yogunluk="0.8" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head">
+        <h2>Menü</h2>
+        <p>Beğendiğin ürünleri sepete ekle, siparişini tek tıkla gönder.</p>
+      </div>
+      <div class="tabs" id="kategoriler" role="tablist"></div>
+      <div class="grid" id="urunler"></div>
+    </div>
+  </section>
+
+  <div class="cikolata" data-tohum="42" data-ince aria-hidden="true"></div>
+
+  <!-- İLETİŞİM -->
+  <section id="iletisim" class="section">
+    <div class="container contact">
+      <!-- Altın çizgi simgelerin ortak renk geçişi -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="altinSimge" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21">
+            <stop offset="0" stop-color="#f6dc9c"/><stop offset=".5" stop-color="#d4a24c"/><stop offset="1" stop-color="#a87a2c"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="contact-card"><span class="simge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21.2s-6.6-5.7-6.6-11.1a6.6 6.6 0 0 1 13.2 0c0 5.4-6.6 11.1-6.6 11.1z"/><circle cx="12" cy="10.1" r="2.5"/></svg>
+      </span><h3>Adres</h3><p id="adres"></p></div>
+      <div class="contact-card"><span class="simge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2.1"/></svg>
+      </span><h3>Çalışma Saatleri</h3><p id="saatler"></p></div>
+      <div class="contact-card"><span class="simge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5.2 3.8h3.1l1.6 4.1-2.1 1.3a11.3 11.3 0 0 0 5.2 5.2l1.3-2.1 4.1 1.6v3.1a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 3.2 6a2 2 0 0 1 2-2.2z"/></svg>
+      </span><h3>Telefon</h3><p><a id="telefon" href="#"></a></p></div>
+      <div class="contact-card"><span class="simge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle class="nokta" cx="16.9" cy="7.1" r="0.6"/></svg>
+      </span><h3>Instagram</h3><p><a id="instagram" href="#" target="_blank" rel="noopener"></a></p></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">© <span id="yil"></span> <span data-kafe-adi>Lavia Cafe</span> · Tüm hakları saklıdır.</div>  </footer>
+
+  <!-- MOBİL SABİT SEPET ÇUBUĞU -->
+  <button class="mobile-cart" id="mobilSepet" hidden>
+    <span><strong id="mobilAdet">0</strong> ürün</span>
+    <span>Sepete Git · <strong id="mobilToplam">0 ₺</strong></span>
+  </button>
+
+  <!-- SEPET / SİPARİŞ PANELİ -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Sepet">
+    <div class="drawer-head">
+      <h2>Siparişim</h2>
+      <button class="icon-btn" id="sepetKapat" aria-label="Kapat">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <ul class="cart-list" id="sepetListe"></ul>
+      <p class="empty" id="sepetBos">Sepetin şu an boş. Menüden ürün ekleyebilirsin. 🙂</p>
+
+      <form id="siparisForm" class="order-form" novalidate>
+        <label>
+          Ad Soyad <small class="req">(zorunlu)</small>
+          <input type="text" id="adSoyad" autocomplete="name" placeholder="Adınız Soyadınız" maxlength="60" required>
+          <span class="error" id="adHata"></span>
+        </label>
+        <label>
+          Telefon <small class="req">(zorunlu)</small>
+          <input type="tel" id="tel" inputmode="numeric" autocomplete="tel" placeholder="0530 000 00 00" maxlength="14" required>
+          <span class="error" id="telHata"></span>
+        </label>
+        <fieldset class="segmented">
+          <legend>Teslimat</legend>
+          <label><input type="radio" name="teslimat" value="Gel-Al" checked> Gel-Al</label>
+          <label><input type="radio" name="teslimat" value="Masaya Servis"> Masaya</label>
+          <label><input type="radio" name="teslimat" value="Adrese Teslim"> Adrese</label>
+        </fieldset>
+        <label id="adresAlan" hidden>
+          Teslimat Adresi <small class="req">(zorunlu)</small>
+          <textarea id="teslimatAdres" rows="2" placeholder="Mahalle, sokak, no, daire…"></textarea>
+          <span class="error" id="adresHata"></span>
+        </label>
+        <label id="masaAlan" hidden>
+          Masa No
+          <input type="text" id="masaNo" inputmode="numeric" placeholder="Örn: 5">
+        </label>
+        <label>
+          Sipariş Notu <small>(isteğe bağlı)</small>
+          <textarea id="not" rows="3" maxlength="300" placeholder="Sipariş notunuzu giriniz"></textarea>
+          <span class="counter"><span id="notSayac">0</span>/300</span>
+        </label>
+      </form>
+    </div>
+
+    <div class="drawer-foot">
+      <div class="total"><span>Toplam</span><strong id="toplam">0 ₺</strong></div>
+      <div class="gonder-butonlari">
+        <button class="btn btn-block btn-whatsapp" id="siparisWhatsapp" disabled>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          WhatsApp ile Gönder
+        </button>
+        <button class="btn btn-block btn-sms" id="siparisSms" disabled>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></svg>
+          SMS ile Gönder
+        </button>
+      </div>
+      <p class="foot-hint">Siparişiniz yazılı olarak hazırlanır; açılan uygulamada göndermeniz yeterli.</p>
+    </div>
+  </aside>
+
+  <!-- ONAY MESAJI -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/menu.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

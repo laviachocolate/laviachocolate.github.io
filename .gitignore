@@ -1,3 +1,6 @@
+# Baskı dosyaları (QR kartları vb.) siteye yüklenmez
+baski/
+
 # Editör / sistem dosyaları
 .vscode/
 .idea/

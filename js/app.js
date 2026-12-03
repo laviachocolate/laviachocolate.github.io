@@ -256,6 +256,26 @@
   const teslimatTuru = () => document.querySelector('input[name="teslimat"]:checked').value;
   teslimatGuncelle();
 
+  /* ---------- Masa QR'ı: ?masa=3 ile açılınca masa bilgisi otomatik dolsun ---------- */
+  const masaParam = (() => {
+    try { return new URLSearchParams(location.search).get("masa"); } catch (e) { return null; }
+  })();
+  const masaNoQr = /^\d{1,3}$/.test(masaParam || "") && +masaParam > 0 ? String(+masaParam) : null;
+  function masaUygula() {
+    if (!masaNoQr) return;
+    const r = document.querySelector('input[name="teslimat"][value="Masaya Servis"]');
+    r.checked = true;
+    $("#masaNo").value = masaNoQr;
+    teslimatGuncelle();
+  }
+  if (masaNoQr) {
+    masaUygula();
+    const rozet = $("#masaRozet");
+    rozet.textContent = "Masa " + masaNoQr;
+    rozet.hidden = false;
+    setTimeout(() => bildir(`Hoş geldiniz! Masa ${masaNoQr} · Siparişiniz masanıza gelecek ☕`, 4500), 600);
+  }
+
   function adresGecerli() {
     if (teslimatTuru() !== "Adrese Teslim") return true;
     const el = $("#teslimatAdres");
@@ -310,6 +330,7 @@
     $("#siparisForm").reset();
     $("#notSayac").textContent = "0";
     teslimatGuncelle();
+    masaUygula(); // masa QR'ından gelindiyse sonraki sipariş için masa bilgisi kalsın
     guncelle();
     paneliKapat();
     bildir(metin, 4000);

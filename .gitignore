@@ -1,5 +1,6 @@
 # Baskı dosyaları (QR kartları vb.) siteye yüklenmez
 baski/
+firebase-kurallari.txt
 
 # Editör / sistem dosyaları
 .vscode/

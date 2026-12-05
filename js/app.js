@@ -7,6 +7,9 @@
 
   const fiyatYaz = (n) => n.toLocaleString("tr-TR") + " " + PB;
   const urunBul = (id) => URUNLER.find((u) => u.id === id);
+  // Yönetici panelinden gelen metinler sayfaya güvenli yazılsın
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const stokta = (u) => u.stokta !== false;
 
   /* ---------- Ürün çeşitleri ----------
      menu.js'te bir ürüne  cesitler: ["Şeftali", "Limon"]  yazılırsa kartta seçim çıkar.
@@ -20,7 +23,7 @@
   function satir(key) {
     const [id, cesit] = String(key).split("|");
     const u = urunBul(+id);
-    if (!u) return null;
+    if (!u || !stokta(u)) return null; // kaldırılmış ya da stokta olmayan ürün
     if (u.cesitler && !cesitBul(u, cesit)) return null; // çeşidi kaldırılmış / seçilmemiş
     if (!u.cesitler && cesit) return null;
     return { u, cesit: cesit || null, ad: cesit ? `${u.ad} (${cesit})` : u.ad, fiyat: cesit ? cesitFiyati(u, cesit) : u.fiyat };
@@ -29,8 +32,13 @@
   /* ---------- Sepet (tarayıcıda saklanır) ---------- */
   let sepet = {};
   try { sepet = JSON.parse(localStorage.getItem(SEPET_KEY)) || {}; } catch (e) { sepet = {}; }
-  // menüden kaldırılmış ürünleri / çeşitleri temizle
-  Object.keys(sepet).forEach((key) => { if (!satir(key)) delete sepet[key]; });
+  // menüden kaldırılmış / stokta olmayan ürünleri ve çeşitleri sepetten temizle
+  function sepetTemizle() {
+    let degisti = false;
+    Object.keys(sepet).forEach((key) => { if (!satir(key)) { delete sepet[key]; degisti = true; } });
+    if (degisti) kaydet();
+  }
+  sepetTemizle();
 
   function kaydet() {
     try { localStorage.setItem(SEPET_KEY, JSON.stringify(sepet)); } catch (e) {}
@@ -93,27 +101,31 @@
       const key = anahtar(u, cesit);
       const n = sepet[key] || 0;
       const fiyat = cesit ? cesitFiyati(u, cesit) : u.fiyat;
+      const var_ = stokta(u);
       const gorsel = u.foto
-        ? `<img src="${u.foto}" alt="${u.ad}" loading="lazy">`
-        : `<span aria-hidden="true">${u.emoji || "🍽️"}</span>`;
-      const cesitHtml = u.cesitler ? `
-            <div class="cesitler" role="radiogroup" aria-label="${u.ad} çeşidi">
+        ? `<img src="${esc(u.foto)}" alt="${esc(u.ad)}" loading="lazy">`
+        : `<span aria-hidden="true">${esc(u.emoji || "🍽️")}</span>`;
+      const cesitHtml = u.cesitler && var_ ? `
+            <div class="cesitler" role="radiogroup" aria-label="${esc(u.ad)} çeşidi">
               ${u.cesitler.map((c) => {
                 const ad = cesitAdi(c);
                 const secili = ad === cesit;
                 const adetBuCesit = sepet[anahtar(u, ad)] || 0;
-                return `<button class="cesit${secili ? " secili" : ""}" role="radio" aria-checked="${secili}" data-cesit="${u.id}|${ad}">${ad}${adetBuCesit ? `<span class="cesit-adet">${adetBuCesit}</span>` : ""}</button>`;
+                return `<button class="cesit${secili ? " secili" : ""}" role="radio" aria-checked="${secili}" data-cesit="${u.id}|${esc(ad)}">${esc(ad)}${adetBuCesit ? `<span class="cesit-adet">${adetBuCesit}</span>` : ""}</button>`;
               }).join("")}
             </div>` : "";
+      const sagTaraf = !var_
+        ? `<span class="stok-yok">Stokta yok</span>`
+        : n ? adetKontrol(esc(key), n) : `<button class="add-btn" data-arttir="${esc(key)}">+ Ekle</button>`;
       return `
-        <article class="card">
-          <div class="card-img">${gorsel}</div>
+        <article class="card${var_ ? "" : " tukendi"}">
+          <div class="card-img">${gorsel}${var_ ? "" : `<span class="tukendi-rozet">Tükendi</span>`}</div>
           <div class="card-body">
-            <h3>${u.ad}</h3>
-            <p>${u.aciklama || ""}</p>${cesitHtml}
+            <h3>${esc(u.ad)}</h3>
+            <p>${esc(u.aciklama)}</p>${cesitHtml}
             <div class="card-foot">
               ${fiyat == null ? `<span class="price price-sor">Fiyat sorunuz</span>` : `<span class="price">${fiyatYaz(fiyat)}</span>`}
-              ${n ? adetKontrol(key, n) : `<button class="add-btn" data-arttir="${key}">+ Ekle</button>`}
+              ${sagTaraf}
             </div>
           </div>
         </article>`;
@@ -534,4 +546,18 @@
 
   guncelle();
   altinToz(); // ürünler çizildikten sonra: menü yüksekliği doğru ölçülsün
+
+  /* ---------- Yönetici panelinden gelen güncel menü ----------
+     js/veri.js (Firebase) güncel ürün listesini buraya verir: fiyat, isim,
+     açıklama, fotoğraf ve stok durumu anında sitede görünür. */
+  window.LaviaMenu = {
+    uygula(liste) {
+      if (!Array.isArray(liste) || !liste.length) return;
+      URUNLER.splice(0, URUNLER.length, ...liste);
+      const onceki = toplamAdet();
+      sepetTemizle();
+      guncelle();
+      if (toplamAdet() < onceki) bildir("Sepetinizdeki bazı ürünler artık stokta değil, sepetten çıkarıldı.", 5000);
+    },
+  };
 })();

@@ -1,0 +1,101 @@
+/* Yönetici paneli – ana sitenin teması (style.css) üzerine */
+body.admin { min-height: 100vh; }
+.a-etiket {
+  padding: 4px 10px; border-radius: 999px; font: 600 12px "Inter", sans-serif; letter-spacing: .05em;
+  border: 1px solid var(--border); color: var(--muted);
+}
+.a-ust-butonlar { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.a-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; border-radius: 999px; font: 600 13px "Inter", sans-serif; cursor: pointer; text-decoration: none;
+  border: 1px solid var(--gold); color: var(--gold-light); background: transparent; transition: background .2s, opacity .2s;
+}
+.a-btn:hover { background: rgba(212, 162, 76, .12); }
+.a-btn:disabled { opacity: .4; cursor: not-allowed; }
+.a-btn-dolu { background: var(--gold-grad); color: #1a1208; border-color: transparent; }
+.a-btn-dolu:hover { filter: brightness(1.08); background: var(--gold-grad); }
+
+/* Giriş */
+.a-orta { min-height: calc(100vh - 68px); display: grid; place-items: center; padding-top: 32px; padding-bottom: 32px; }
+.a-kutu {
+  width: min(400px, 100%); display: grid; gap: 14px; padding: 28px 24px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.a-kutu h1 { font-family: "Cinzel", serif; font-size: 22px; color: var(--gold-light); text-align: center; }
+.a-kutu p { color: var(--muted); text-align: center; }
+.a-kutu label { display: grid; gap: 6px; font-weight: 500; font-size: 14px; }
+.a-kilit {
+  justify-self: center; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--gold); color: var(--gold-light); background: rgba(212, 162, 76, .1);
+}
+.a-kutu input, .a-kart input, .a-kart textarea {
+  width: 100%; border: 1px solid var(--border); border-radius: 10px; background: var(--bg);
+  padding: 10px 12px; font: 16px "Inter", sans-serif; color: var(--text); -webkit-appearance: none; appearance: none;
+}
+.a-kutu input:focus, .a-kart input:focus, .a-kart textarea:focus { outline: 2px solid var(--gold); border-color: transparent; }
+.a-link { background: none; border: 0; color: var(--muted); font: 14px "Inter", sans-serif; text-decoration: underline; cursor: pointer; justify-self: center; }
+.a-link:hover { color: var(--gold-light); }
+
+/* Panel */
+.a-panel { padding-top: 28px; padding-bottom: 60px; }
+.a-baslik h1 { font-family: "Cinzel", serif; color: var(--gold-light); font-size: clamp(22px, 4vw, 30px); }
+.a-baslik p { color: var(--muted); margin: 6px 0 22px; max-width: 720px; }
+.a-yukleniyor { color: var(--muted); }
+.a-kategori { font-family: "Cinzel", serif; color: var(--gold); font-size: 18px; margin: 26px 0 12px; letter-spacing: .04em; }
+.a-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+.a-kart {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s;
+}
+.a-kart.degisti { border-color: var(--gold); }
+.a-kart.kapali .a-foto img { filter: grayscale(.85) brightness(.55); }
+.a-foto { position: relative; display: block; aspect-ratio: 4 / 3; background: #0f0d0b; cursor: pointer; overflow: hidden; }
+.a-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.a-foto .a-emoji { width: 100%; height: 100%; display: grid; place-items: center; font-size: 56px; }
+.a-foto input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.a-foto-yazi {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap;
+  padding: 6px 12px; border-radius: 999px; background: rgba(10, 9, 8, .82); border: 1px solid var(--gold);
+  color: var(--gold-light); font: 600 12px "Inter", sans-serif; pointer-events: none;
+}
+.a-foto.yukleniyor::after {
+  content: "Yükleniyor…"; position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(0, 0, 0, .6); color: var(--gold-light); font: 600 14px "Inter", sans-serif;
+}
+.a-govde { padding: 14px; display: grid; gap: 10px; }
+.a-govde label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 500; }
+.a-govde textarea { resize: vertical; min-height: 54px; font-size: 15px; }
+.a-satir { display: flex; align-items: flex-end; gap: 12px; justify-content: space-between; }
+.a-fiyat { position: relative; flex: 1; }
+.a-fiyat input { padding-right: 30px; }
+.a-fiyat span { position: absolute; right: 12px; bottom: 11px; color: var(--muted); font-size: 15px; }
+
+/* ON / OFF stok düğmesi */
+.tgl {
+  position: relative; width: 96px; height: 42px; flex: none; border-radius: 999px; cursor: pointer;
+  border: 2px solid #1d2a6b; background: linear-gradient(180deg, #3b5bff, #2338c9);
+  box-shadow: inset 0 2px 4px rgba(255,255,255,.25), 0 4px 10px rgba(35, 56, 201, .35);
+  font: 800 15px "Inter", sans-serif; color: #fff; letter-spacing: .04em; transition: background .25s, border-color .25s, box-shadow .25s;
+}
+.tgl::after {
+  content: ""; position: absolute; top: 3px; left: calc(100% - 35px); width: 32px; height: 32px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #d9dde6); box-shadow: 0 2px 5px rgba(0,0,0,.35); transition: left .25s;
+}
+.tgl .tgl-yazi { position: absolute; top: 50%; transform: translateY(-50%); left: 14px; }
+.tgl.off { background: linear-gradient(180deg, #3a3a3a, #161616); border-color: #000; box-shadow: inset 0 2px 4px rgba(255,255,255,.12), 0 4px 10px rgba(0,0,0,.4); }
+.tgl.off::after { left: 3px; }
+.tgl.off .tgl-yazi { left: auto; right: 14px; }
+.tgl:disabled { opacity: .6; cursor: wait; }
+.a-stok-yazi { font-size: 12px; text-align: right; margin-top: 2px; }
+.a-stok-yazi.var { color: #8fb4ff; }
+.a-stok-yazi.yok { color: #ffb4aa; }
+
+.a-kaydet { width: 100%; padding: 11px; }
+.a-hata { color: var(--danger); font-size: 12.5px; min-height: 0; }
+
+@media (max-width: 760px) {
+  .a-ust-butonlar .a-btn { padding: 7px 10px; font-size: 12px; }
+  .a-etiket { display: none; }
+  .a-grid { grid-template-columns: 1fr; }
+}

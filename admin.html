@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lavia – Yönetici Paneli</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0908">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./" class="logo"><img src="img/logo.jpg" alt="" width="40" height="40"><span>Lavia</span></a>
+      <span class="a-etiket">Yönetici</span>
+      <div class="a-ust-butonlar" id="ustButonlar" hidden>
+        <a href="./" class="a-btn a-btn-ghost" target="_blank" rel="noopener">Siteyi gör</a>
+        <button class="a-btn a-btn-ghost" id="sifreDegistir">Şifre değiştir</button>
+        <button class="a-btn a-btn-ghost" id="cikis">Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KURULUM YAPILMADI -->
+  <main class="container a-orta" id="kurulumYok" hidden>
+    <div class="a-kutu">
+      <h1>Kurulum bekleniyor</h1>
+      <p>Yönetici paneli için Firebase bağlantısı henüz yapılmadı (<code>js/firebase-ayar.js</code>).</p>
+    </div>
+  </main>
+
+  <!-- GİRİŞ -->
+  <main class="container a-orta" id="girisEkrani" hidden>
+    <form class="a-kutu" id="girisForm" novalidate>
+      <div class="a-kilit" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+      </div>
+      <h1>Yönetici Girişi</h1>
+      <label>E-posta
+        <input type="email" id="eposta" autocomplete="username" required>
+      </label>
+      <label>Şifre
+        <input type="password" id="sifre" autocomplete="current-password" required>
+      </label>
+      <span class="error" id="girisHata"></span>
+      <button class="btn btn-primary btn-block" type="submit" id="girisBtn">Giriş yap</button>
+      <button class="a-link" type="button" id="sifremiUnuttum">Şifremi unuttum</button>
+    </form>
+  </main>
+
+  <!-- PANEL -->
+  <main class="container a-panel" id="panel" hidden>
+    <div class="a-baslik">
+      <h1>Ürün Yönetimi</h1>
+      <p>Fiyat, isim, açıklama ve fotoğrafı düzenleyip <b>Kaydet</b>'e basın. <b>ON / OFF</b> düğmesiyle ürünün stokta olup olmadığını belirleyin; değişiklik sitede anında görünür.</p>
+    </div>
+    <div id="liste"><p class="a-yukleniyor">Ürünler yükleniyor…</p></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/menu.js"></script>
+  <script src="js/firebase-ayar.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
